@@ -8,7 +8,7 @@ async function connectDB() {
   }
 
   await mongoose.connect(MONGODB_URI);
-  console.log('Conectado ao MongoDB.');
+  console.log('MongoDB conectado com sucesso! ✅.');
 }
 
 module.exports = connectDB;

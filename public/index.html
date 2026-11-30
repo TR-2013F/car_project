@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Garagem — Estoque de veículos</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/index.js" defer></script>
+  <link rel="icon" href="Chevrolet-Logo-2010.png" type="image/svg+xml">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">⌁</div>
+      <div>
+        <div class="brand-name">Garagem</div>
+        <div class="brand-subtitle">Gestão de veículos</div>
+      </div>
+    </div>
+    <div class="top-status"><span class="status-dot" aria-hidden="true"></span> Painel de estoque</div>
+  </header>
+
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Visão geral</p>
+        <h1 id="page-title">Seu estoque, em um só lugar.</h1>
+        <p class="intro">Gerencie os veículos disponíveis na sua garagem.</p>
+      </div>
+      <button class="button" id="add-car" type="button">＋ &nbsp; Adicionar veículo</button>
+    </section>
+
+    <section class="stats" aria-label="Resumo do estoque">
+      <article class="stat-card"><div class="stat-label">Veículos cadastrados</div><div class="stat-value" id="stat-count">—</div></article>
+      <article class="stat-card"><div class="stat-label">Valor total do estoque</div><div class="stat-value" id="stat-total">—</div></article>
+      <article class="stat-card"><div class="stat-label">Preço médio</div><div class="stat-value" id="stat-average">—</div></article>
+    </section>
+
+    <section class="inventory" aria-labelledby="inventory-title">
+      <div class="inventory-head">
+        <h2 class="inventory-title" id="inventory-title">Veículos <span class="inventory-count" id="result-count"></span></h2>
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input class="search" id="search" type="search" placeholder="Buscar marca ou modelo..." aria-label="Buscar veículos">
+        </label>
+      </div>
+      <div class="car-grid" id="car-grid" aria-live="polite">
+        <div class="state"><div class="state-icon" aria-hidden="true">◌</div><h3>Carregando veículos</h3></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="car-dialog" aria-labelledby="dialog-title">
+    <div class="modal-head">
+      <div><h2 id="dialog-title">Adicionar veículo</h2><p>Preencha os dados para atualizar seu estoque.</p></div>
+      <button class="close-button" id="close-dialog" type="button" aria-label="Fechar">×</button>
+    </div>
+    <form id="car-form" enctype="multipart/form-data">
+      <div class="form-grid">
+        <div class="field"><label for="marca">Marca</label><input id="marca" name="marca" maxlength="80" required placeholder="Ex.: Toyota"></div>
+        <div class="field"><label for="modelo">Modelo</label><input id="modelo" name="modelo" maxlength="80" required placeholder="Ex.: Corolla XEi"></div>
+        <div class="field"><label for="ano">Ano</label><input id="ano" name="ano" type="number" min="1886" step="1" required placeholder="2024"></div>
+        <div class="field"><label for="preco">Preço (R$)</label><input id="preco" name="preco" type="text" inputmode="decimal" autocomplete="off" required placeholder="Ex.: 66.990,00"><p class="hint">Use ponto para milhares e vírgula para centavos. Ex.: 66.990,00 ou 123,99.</p></div>
+        <div class="field full"><label for="descricao">Descrição</label><textarea id="descricao" name="descricao" maxlength="2000" required placeholder="Conte um pouco sobre este veículo..."></textarea></div>
+        <div class="field full">
+          <label for="imagem">Foto do veículo</label>
+          <input id="imagem" name="imagem" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+          <p class="hint" id="image-hint">JPG, PNG, GIF ou WEBP. Tamanho máximo: 5 MB.</p>
+          <img class="image-preview" id="image-preview" alt="Prévia da foto selecionada">
+        </div>
+      </div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="form-actions">
+        <button class="button secondary" id="cancel-dialog" type="button">Cancelar</button>
+        <button class="button" id="save-car" type="submit">Salvar veículo</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const path = require('path');
 const carController = require('./controllers/car_controller');
 const connectDB = require('./database/connection');
 const { upload, uploadDirectory } = require('./middleware/upload');
@@ -11,6 +12,7 @@ const PORT = process.env.PORT || 3030;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(uploadDirectory));
+app.use(express.static(path.resolve(__dirname, '..', 'public')));
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
